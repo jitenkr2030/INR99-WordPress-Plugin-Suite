@@ -1,0 +1,46 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "inr99-lms/login-form",
+    "version": "1.0.0",
+    "title": "Login Form",
+    "category": "inr99-lms",
+    "icon": "inr99-lms-icon",
+    "description": "Display a login form for INR99 Academy",
+    "keywords": ["login", "auth", "user", "lms"],
+    "supports": {
+        "html": false,
+        "align": ["wide", "full"]
+    },
+    "attributes": {
+        "showRegister": {
+            "type": "boolean",
+            "default": true
+        },
+        "redirectUrl": {
+            "type": "string",
+            "default": ""
+        },
+        "layout": {
+            "type": "string",
+            "default": "default",
+            "enum": ["default", "minimal", "modal"]
+        },
+        "primaryColor": {
+            "type": "string",
+            "default": "#2563eb"
+        },
+        "showSocialLogin": {
+            "type": "boolean",
+            "default": false
+        },
+        "socialProviders": {
+            "type": "array",
+            "default": []
+        }
+    },
+    "textdomain": "inr99-lms-connector",
+    "editorScript": "file:./index.js",
+    "editorStyle": "file:./editor.css",
+    "style": "file:./style.css"
+}

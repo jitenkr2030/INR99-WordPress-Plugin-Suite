@@ -1,0 +1,1066 @@
+/**
+ * INR99 LMS Connector - Frontend Styles
+ */
+
+/* ===== CSS Variables ===== */
+:root {
+    --inr99-primary: #2563eb;
+    --inr99-primary-dark: #1d4ed8;
+    --inr99-primary-light: #3b82f6;
+    --inr99-secondary: #1e40af;
+    --inr99-success: #10b981;
+    --inr99-warning: #f59e0b;
+    --inr99-danger: #ef4444;
+    --inr99-info: #06b6d4;
+    
+    --inr99-gray-50: #f9fafb;
+    --inr99-gray-100: #f3f4f6;
+    --inr99-gray-200: #e5e7eb;
+    --inr99-gray-300: #d1d5db;
+    --inr99-gray-400: #9ca3af;
+    --inr99-gray-500: #6b7280;
+    --inr99-gray-600: #4b5563;
+    --inr99-gray-700: #374151;
+    --inr99-gray-800: #1f2937;
+    --inr99-gray-900: #111827;
+    
+    --inr99-radius: 8px;
+    --inr99-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+    --inr99-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --inr99-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --inr99-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    
+    --inr99-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --inr99-font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+/* ===== Reset & Base ===== */
+.inr99-lms-connector *,
+.inr99-lms-connector *::before,
+.inr99-lms-connector *::after {
+    box-sizing: border-box;
+}
+
+.inr99-lms-connector {
+    font-family: var(--inr99-font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--inr99-gray-800);
+}
+
+.inr99-lms-connector img {
+    max-width: 100%;
+    height: auto;
+}
+
+.inr99-lms-connector a {
+    color: var(--inr99-primary);
+    text-decoration: none;
+}
+
+.inr99-lms-connector a:hover {
+    text-decoration: underline;
+}
+
+/* ===== Buttons ===== */
+.inr99-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+    border-radius: var(--inr99-radius);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+    text-decoration: none;
+}
+
+.inr99-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.inr99-btn-primary {
+    background: var(--inr99-primary);
+    color: white;
+    border-color: var(--inr99-primary);
+}
+
+.inr99-btn-primary:hover:not(:disabled) {
+    background: var(--inr99-primary-dark);
+    border-color: var(--inr99-primary-dark);
+    text-decoration: none;
+}
+
+.inr99-btn-secondary {
+    background: white;
+    color: var(--inr99-gray-700);
+    border-color: var(--inr99-gray-300);
+}
+
+.inr99-btn-secondary:hover:not(:disabled) {
+    background: var(--inr99-gray-50);
+    border-color: var(--inr99-gray-400);
+    text-decoration: none;
+}
+
+.inr99-btn-outline {
+    background: transparent;
+    color: var(--inr99-primary);
+    border-color: var(--inr99-primary);
+}
+
+.inr99-btn-outline:hover:not(:disabled) {
+    background: var(--inr99-primary);
+    color: white;
+    text-decoration: none;
+}
+
+.inr99-btn-sm {
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+.inr99-btn-lg {
+    padding: 14px 28px;
+    font-size: 16px;
+}
+
+.inr99-btn-block {
+    width: 100%;
+}
+
+.inr99-btn-icon {
+    padding: 8px;
+}
+
+/* ===== Forms ===== */
+.inr99-form-group {
+    margin-bottom: 20px;
+}
+
+.inr99-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--inr99-gray-700);
+}
+
+.inr99-input,
+.inr99-select,
+.inr99-textarea {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--inr99-gray-800);
+    background: white;
+    border: 1px solid var(--inr99-gray-300);
+    border-radius: var(--inr99-radius);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.inr99-input:focus,
+.inr99-select:focus,
+.inr99-textarea:focus {
+    outline: none;
+    border-color: var(--inr99-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.inr99-input.error,
+.inr99-select.error,
+.inr99-textarea.error {
+    border-color: var(--inr99-danger);
+}
+
+.inr99-error-message {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--inr99-danger);
+}
+
+.inr99-hint {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--inr99-gray-500);
+}
+
+/* ===== Messages ===== */
+.inr99-message {
+    padding: 16px 20px;
+    border-radius: var(--inr99-radius);
+    margin-bottom: 20px;
+}
+
+.inr99-message-success {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+}
+
+.inr99-message-error {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+.inr99-message-warning {
+    background: #fffbeb;
+    color: #92400e;
+    border: 1px solid #fde68a;
+}
+
+.inr99-message-info {
+    background: #eff6ff;
+    color: #1e40af;
+    border: 1px solid #bfdbfe;
+}
+
+/* ===== Courses Grid ===== */
+.inr99-courses-grid {
+    display: grid;
+    gap: 24px;
+}
+
+.inr99-courses-grid-1 { grid-template-columns: repeat(1, 1fr); }
+.inr99-courses-grid-2 { grid-template-columns: repeat(2, 1fr); }
+.inr99-courses-grid-3 { grid-template-columns: repeat(3, 1fr); }
+.inr99-courses-grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+@media (max-width: 1024px) {
+    .inr99-courses-grid-4 { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .inr99-courses-grid-3,
+    .inr99-courses-grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+    .inr99-courses-grid-2,
+    .inr99-courses-grid-3,
+    .inr99-courses-grid-4 { grid-template-columns: 1fr; }
+}
+
+/* ===== Course Card ===== */
+.inr99-course-card {
+    background: white;
+    border: 1px solid var(--inr99-gray-200);
+    border-radius: var(--inr99-radius);
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.inr99-course-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--inr99-shadow-lg);
+}
+
+.inr99-course-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.inr99-course-image {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--inr99-gray-100);
+}
+
+.inr99-course-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.inr99-course-card:hover .inr99-course-image img {
+    transform: scale(1.05);
+}
+
+.inr99-price {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 6px 12px;
+    background: white;
+    border-radius: var(--inr99-radius);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--inr99-gray-800);
+    box-shadow: var(--inr99-shadow);
+}
+
+.inr99-price-free {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 6px 12px;
+    background: var(--inr99-success);
+    color: white;
+    border-radius: var(--inr99-radius);
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: var(--inr99-shadow);
+}
+
+.inr99-course-content {
+    padding: 16px;
+}
+
+.inr99-course-title {
+    margin: 0 0 8px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--inr99-gray-800);
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.inr99-course-excerpt {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    color: var(--inr99-gray-600);
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.inr99-course-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--inr99-gray-500);
+}
+
+.inr99-course-duration,
+.inr99-course-students {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.inr99-course-rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.inr99-rating-stars {
+    color: var(--inr99-warning);
+}
+
+.inr99-rating-value {
+    font-weight: 500;
+}
+
+/* ===== Courses List View ===== */
+.inr99-courses-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.inr99-course-list-item {
+    display: flex;
+    gap: 20px;
+    padding: 16px;
+    background: white;
+    border: 1px solid var(--inr99-gray-200);
+    border-radius: var(--inr99-radius);
+    transition: box-shadow 0.2s ease;
+}
+
+.inr99-course-list-item:hover {
+    box-shadow: var(--inr99-shadow-md);
+}
+
+.inr99-course-list-item .inr99-course-image {
+    width: 240px;
+    flex-shrink: 0;
+    aspect-ratio: 16 / 10;
+}
+
+.inr99-course-list-item .inr99-course-content {
+    flex: 1;
+    padding: 0;
+}
+
+/* ===== Login/Register Forms ===== */
+.inr99-auth-container {
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 32px;
+    background: white;
+    border: 1px solid var(--inr99-gray-200);
+    border-radius: var(--inr99-radius);
+    box-shadow: var(--inr99-shadow);
+}
+
+.inr99-auth-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.inr99-auth-logo {
+    margin-bottom: 16px;
+}
+
+.inr99-auth-header h2 {
+    margin: 0 0 8px 0;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.inr99-auth-header p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--inr99-gray-600);
+}
+
+.inr99-auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 24px 0;
+    color: var(--inr99-gray-500);
+    font-size: 13px;
+}
+
+.inr99-auth-divider::before,
+.inr99-auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--inr99-gray-200);
+}
+
+.inr99-social-login {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.inr99-social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px;
+    background: white;
+    border: 1px solid var(--inr99-gray-300);
+    border-radius: var(--inr99-radius);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--inr99-gray-700);
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.inr99-social-btn:hover {
+    background: var(--inr99-gray-50);
+    border-color: var(--inr99-gray-400);
+}
+
+.inr99-auth-footer {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--inr99-gray-200);
+    text-align: center;
+    font-size: 14px;
+    color: var(--inr99-gray-600);
+}
+
+/* ===== Dashboard ===== */
+.inr99-dashboard {
+    padding: 32px 0;
+}
+
+.inr99-dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--inr99-gray-200);
+}
+
+.inr99-dashboard-header h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.inr99-dashboard-user {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.inr99-user-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.inr99-user-info {
+    text-align: right;
+}
+
+.inr99-user-name {
+    font-weight: 600;
+    color: var(--inr99-gray-800);
+}
+
+.inr99-user-email {
+    font-size: 13px;
+    color: var(--inr99-gray-500);
+}
+
+.inr99-dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.inr99-stat-box {
+    padding: 24px;
+    background: white;
+    border: 1px solid var(--inr99-gray-200);
+    border-radius: var(--inr99-radius);
+    text-align: center;
+}
+
+.inr99-stat-number {
+    display: block;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--inr99-primary);
+    line-height: 1.2;
+}
+
+.inr99-stat-label {
+    font-size: 14px;
+    color: var(--inr99-gray-600);
+}
+
+.inr99-dashboard-section {
+    margin-bottom: 40px;
+}
+
+.inr99-dashboard-section h2 {
+    margin: 0 0 20px 0;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+/* ===== Plans/Pricing ===== */
+.inr99-plans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+.inr99-plan-card {
+    position: relative;
+    background: white;
+    border: 1px solid var(--inr99-gray-200);
+    border-radius: var(--inr99-radius);
+    padding: 32px;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.inr99-plan-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--inr99-shadow-lg);
+}
+
+.inr99-plan-card.featured {
+    border-color: var(--inr99-primary);
+    box-shadow: 0 0 0 2px var(--inr99-primary);
+}
+
+.inr99-plan-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 4px 16px;
+    background: var(--inr99-primary);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 20px;
+    text-transform: uppercase;
+}
+
+.inr99-plan-name {
+    margin: 0 0 8px 0;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.inr99-plan-price {
+    margin-bottom: 24px;
+}
+
+.inr99-plan-amount {
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--inr99-gray-800);
+    line-height: 1;
+}
+
+.inr99-plan-period {
+    font-size: 14px;
+    color: var(--inr99-gray-500);
+}
+
+.inr99-plan-features {
+    margin: 0 0 24px 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+}
+
+.inr99-plan-features li {
+    padding: 8px 0;
+    font-size: 14px;
+    color: var(--inr99-gray-600);
+    border-bottom: 1px solid var(--inr99-gray-100);
+}
+
+.inr99-plan-features li:last-child {
+    border-bottom: none;
+}
+
+.inr99-plan-features li::before {
+    content: "✓";
+    display: inline-block;
+    margin-right: 8px;
+    color: var(--inr99-success);
+    font-weight: 600;
+}
+
+/* ===== Instructor Profile ===== */
+.inr99-instructor {
+    background: white;
+    border: 1px solid var(--inr99-gray-200);
+    border-radius: var(--inr99-radius);
+    overflow: hidden;
+}
+
+.inr99-instructor-header {
+    display: flex;
+    gap: 20px;
+    padding: 24px;
+    background: linear-gradient(135deg, var(--inr99-gray-50) 0%, white 100%);
+}
+
+.inr99-instructor-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+    box-shadow: var(--inr99-shadow);
+}
+
+.inr99-instructor-info {
+    flex: 1;
+}
+
+.inr99-instructor-name {
+    margin: 0 0 4px 0;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.inr99-instructor-title {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    color: var(--inr99-gray-600);
+}
+
+.inr99-instructor-stats {
+    display: flex;
+    gap: 20px;
+}
+
+.inr99-instructor-stats .inr99-stat {
+    font-size: 13px;
+    color: var(--inr99-gray-600);
+}
+
+.inr99-instructor-stats .inr99-stat strong {
+    color: var(--inr99-gray-800);
+}
+
+.inr99-instructor-bio {
+    padding: 24px;
+    border-top: 1px solid var(--inr99-gray-200);
+}
+
+.inr99-instructor-courses {
+    padding: 24px;
+    border-top: 1px solid var(--inr99-gray-200);
+}
+
+.inr99-instructor-courses h4 {
+    margin: 0 0 16px 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* ===== Certificates ===== */
+.inr99-certificates {
+    padding: 32px 0;
+}
+
+.inr99-certificates-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.inr99-certificates-header h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.inr99-certificates-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+}
+
+.inr99-certificate-card {
+    background: white;
+    border: 1px solid var(--inr99-gray-200);
+    border-radius: var(--inr99-radius);
+    overflow: hidden;
+    transition: box-shadow 0.2s ease;
+}
+
+.inr99-certificate-card:hover {
+    box-shadow: var(--inr99-shadow-md);
+}
+
+.inr99-certificate-preview {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    background: linear-gradient(135deg, var(--inr99-gray-100) 0%, var(--inr99-gray-50) 100%);
+}
+
+.inr99-certificate-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.inr99-certificate-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--inr99-gray-400);
+}
+
+.inr99-certificate-badge-expired {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 6px 12px;
+    background: var(--inr99-danger);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.inr99-certificate-info {
+    padding: 16px;
+}
+
+.inr99-certificate-title {
+    margin: 0 0 4px 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.inr99-certificate-course {
+    margin: 0 0 12px 0;
+    font-size: 13px;
+    color: var(--inr99-gray-600);
+}
+
+.inr99-certificate-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+    font-size: 12px;
+    color: var(--inr99-gray-500);
+}
+
+.inr99-certificate-meta span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.inr99-certificate-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.inr99-certificate-credential {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--inr99-gray-100);
+    color: var(--inr99-gray-500);
+}
+
+/* ===== Progress ===== */
+.inr99-progress {
+    background: white;
+    border: 1px solid var(--inr99-gray-200);
+    border-radius: var(--inr99-radius);
+    padding: 24px;
+}
+
+.inr99-progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.inr99-progress-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.inr99-progress-status {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.inr99-status-in_progress {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.inr99-status-completed {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.inr99-status-not_started {
+    background: var(--inr99-gray-100);
+    color: var(--inr99-gray-600);
+}
+
+.inr99-progress-bar-container {
+    height: 12px;
+    background: var(--inr99-gray-200);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.inr99-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--inr99-primary) 0%, var(--inr99-primary-light) 100%);
+    border-radius: 6px;
+    transition: width 0.5s ease;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.inr99-progress-percentage {
+    padding-right: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.inr99-progress-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.inr99-stat-item {
+    text-align: center;
+    padding: 12px;
+    background: var(--inr99-gray-50);
+    border-radius: var(--inr99-radius);
+}
+
+.inr99-stat-item .inr99-stat-value {
+    display: block;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--inr99-gray-800);
+}
+
+.inr99-stat-item .inr99-stat-label {
+    font-size: 12px;
+    color: var(--inr99-gray-600);
+}
+
+.inr99-progress-time {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: var(--inr99-gray-600);
+}
+
+/* ===== Empty States & Login Required ===== */
+.inr99-login-prompt,
+.inr99-empty-state {
+    text-align: center;
+    padding: 48px 24px;
+}
+
+.inr99-login-prompt .inr99-icon,
+.inr99-empty-state .inr99-icon {
+    margin-bottom: 16px;
+    color: var(--inr99-gray-400);
+}
+
+.inr99-login-prompt h3,
+.inr99-empty-state h3 {
+    margin: 0 0 8px 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.inr99-login-prompt p,
+.inr99-empty-state p {
+    margin: 0 0 20px 0;
+    color: var(--inr99-gray-600);
+}
+
+/* ===== Loading States ===== */
+.inr99-loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 48px;
+}
+
+.inr99-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--inr99-gray-200);
+    border-top-color: var(--inr99-primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.inr99-skeleton {
+    background: linear-gradient(90deg, var(--inr99-gray-200) 25%, var(--inr99-gray-100) 50%, var(--inr99-gray-200) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: var(--inr99-radius);
+}
+
+@keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .inr99-dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+    
+    .inr99-dashboard-user {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .inr99-user-info {
+        text-align: left;
+    }
+    
+    .inr99-instructor-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .inr99-instructor-stats {
+        justify-content: center;
+    }
+    
+    .inr99-course-list-item {
+        flex-direction: column;
+    }
+    
+    .inr99-course-list-item .inr99-course-image {
+        width: 100%;
+    }
+}
+
+/* ===== Utility Classes ===== */
+.inr99-text-center { text-align: center; }
+.inr99-text-left { text-align: left; }
+.inr99-text-right { text-align: right; }
+
+.inr99-mb-0 { margin-bottom: 0; }
+.inr99-mb-1 { margin-bottom: 8px; }
+.inr99-mb-2 { margin-bottom: 16px; }
+.inr99-mb-3 { margin-bottom: 24px; }
+.inr99-mb-4 { margin-bottom: 32px; }
+
+.inr99-mt-0 { margin-top: 0; }
+.inr99-mt-1 { margin-top: 8px; }
+.inr99-mt-2 { margin-top: 16px; }
+.inr99-mt-3 { margin-top: 24px; }
+.inr99-mt-4 { margin-top: 32px; }
+
+.inr99-hidden { display: none; }
+.inr99-visible { display: block; }
+
+/* Custom CSS Support */
+.inr99-custom-css {
+    /* User-defined custom CSS will be injected here */
+}

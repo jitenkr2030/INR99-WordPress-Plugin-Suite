@@ -1,0 +1,42 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "inr99-lms/certificate-viewer",
+    "version": "1.0.0",
+    "title": "Certificate Viewer",
+    "category": "inr99-lms",
+    "icon": "inr99-lms-icon",
+    "description": "Display a certificate preview or viewer",
+    "keywords": ["certificate", "award", "lms", "education"],
+    "supports": {
+        "html": false,
+        "align": ["wide", "full"]
+    },
+    "attributes": {
+        "certificateId": {
+            "type": "string",
+            "default": ""
+        },
+        "displayMode": {
+            "type": "string",
+            "default": "preview",
+            "enum": ["preview", "list", "featured"]
+        },
+        "showDownload": {
+            "type": "boolean",
+            "default": true
+        },
+        "primaryColor": {
+            "type": "string",
+            "default": "#2563eb"
+        },
+        "borderRadius": {
+            "type": "number",
+            "default": 8
+        }
+    },
+    "textdomain": "inr99-lms-connector",
+    "editorScript": "file:./index.js",
+    "editorStyle": "file:./editor.css",
+    "style": "file:./style.css"
+}

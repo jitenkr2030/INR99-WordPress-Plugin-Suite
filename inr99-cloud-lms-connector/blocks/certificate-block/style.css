@@ -1,0 +1,295 @@
+/**
+ * INR99 LMS - Certificate Viewer Block Frontend Styles
+ */
+
+.inr99-block-certificate-viewer {
+    margin-bottom: 32px;
+}
+
+.inr99-block-certificate-viewer .inr99-certificate-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: var(--inr99-border-radius, 8px);
+    overflow: hidden;
+    transition: box-shadow 0.2s ease;
+}
+
+.inr99-block-certificate-viewer .inr99-certificate-card:hover {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.inr99-block-certificate-viewer .inr99-certificate-preview {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.inr99-block-certificate-viewer .inr99-certificate-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.inr99-block-certificate-viewer .inr99-certificate-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: #9ca3af;
+}
+
+.inr99-block-certificate-viewer .inr99-certificate-placeholder svg {
+    width: 64px;
+    height: 64px;
+}
+
+.inr99-block-certificate-viewer .inr99-certificate-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 4px 12px;
+    background: var(--inr99-primary-color, #2563eb);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.inr99-block-certificate-viewer .inr99-certificate-badge.inr99-badge-expired {
+    background: #ef4444;
+}
+
+.inr99-block-certificate-viewer .inr99-certificate-info {
+    padding: 16px;
+}
+
+.inr99-block-certificate-viewer .inr99-certificate-title {
+    margin: 0 0 4px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.inr99-block-certificate-viewer .inr99-certificate-course {
+    margin: 0 0 12px 0;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.inr99-block-certificate-viewer .inr99-certificate-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+.inr99-block-certificate-viewer .inr99-certificate-meta span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.inr99-block-certificate-viewer .inr99-certificate-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.inr99-block-certificate-viewer .inr99-certificate-actions .inr99-btn {
+    flex: 1;
+    justify-content: center;
+}
+
+.inr99-block-certificate-viewer .inr99-certificate-credential {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #f3f4f6;
+    font-size: 11px;
+    color: #9ca3af;
+}
+
+/* ===== Mode: Featured ===== */
+.inr99-block-certificate-viewer[data-mode="featured"] .inr99-certificate-card {
+    border: 2px solid var(--inr99-primary-color, #2563eb);
+    box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.1);
+}
+
+.inr99-block-certificate-viewer[data-mode="featured"] .inr99-certificate-preview::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, transparent 100%);
+    pointer-events: none;
+}
+
+.inr99-block-certificate-viewer[data-mode="featured"] .inr99-certificate-info {
+    background: #f9fafb;
+}
+
+/* ===== Mode: List ===== */
+.inr99-block-certificate-viewer[data-mode="list"] .inr99-certificate-card {
+    display: flex;
+    flex-direction: row;
+}
+
+.inr99-block-certificate-viewer[data-mode="list"] .inr99-certificate-preview {
+    width: 200px;
+    flex-shrink: 0;
+    aspect-ratio: 5 / 3;
+}
+
+.inr99-block-certificate-viewer[data-mode="list"] .inr99-certificate-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.inr99-block-certificate-viewer[data-mode="list"] .inr99-certificate-actions {
+    flex-direction: column;
+}
+
+.inr99-block-certificate-viewer[data-mode="list"] .inr99-certificate-actions .inr99-btn {
+    width: 100%;
+}
+
+/* ===== Mode: Preview ===== */
+.inr99-block-certificate-viewer[data-mode="preview"] .inr99-certificate-card {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+/* ===== Modal Styles ===== */
+.inr99-certificate-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.inr99-certificate-modal.active {
+    display: flex;
+}
+
+.inr99-modal-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+}
+
+.inr99-modal-content {
+    position: relative;
+    background: white;
+    border-radius: 12px;
+    max-width: 900px;
+    width: 90%;
+    max-height: 90vh;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.inr99-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    background: rgba(0, 0, 0, 0.1);
+    border: none;
+    border-radius: 50%;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 10;
+    transition: background 0.2s;
+}
+
+.inr99-modal-close:hover {
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.inr99-modal-content h3 {
+    margin: 0;
+    padding: 20px 24px;
+    font-size: 18px;
+    font-weight: 600;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.inr99-certificate-preview-modal {
+    padding: 24px;
+    background: #f3f4f6;
+}
+
+.inr99-certificate-preview-modal iframe {
+    width: 100%;
+    height: 500px;
+    border: none;
+    border-radius: 8px;
+    background: white;
+}
+
+.inr99-modal-actions {
+    padding: 16px 24px;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    background: #f9fafb;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .inr99-block-certificate-viewer[data-mode="list"] .inr99-certificate-card {
+        flex-direction: column;
+    }
+    
+    .inr99-block-certificate-viewer[data-mode="list"] .inr99-certificate-preview {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+    }
+    
+    .inr99-certificate-preview-modal iframe {
+        height: 400px;
+    }
+}
+
+@media (max-width: 480px) {
+    .inr99-modal-content {
+        width: 95%;
+        max-height: 95vh;
+    }
+    
+    .inr99-certificate-preview-modal iframe {
+        height: 300px;
+    }
+}
+
+/* ===== Print Styles ===== */
+@media print {
+    .inr99-block-certificate-viewer .inr99-certificate-card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+    
+    .inr99-certificate-modal {
+        display: none !important;
+    }
+}

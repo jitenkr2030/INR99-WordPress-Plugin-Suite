@@ -1,0 +1,86 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "inr99-lms/courses-grid",
+    "version": "1.0.0",
+    "title": "Course Grid",
+    "category": "inr99-lms",
+    "icon": "inr99-lms-icon",
+    "description": "Display a grid of courses from INR99 Academy",
+    "keywords": ["courses", "lms", "education", "learning"],
+    "supports": {
+        "html": false,
+        "align": ["wide", "full"],
+        "color": {
+            "background": true,
+            "text": true
+        },
+        "spacing": {
+            "margin": true,
+            "padding": true
+        }
+    },
+    "attributes": {
+        "layout": {
+            "type": "string",
+            "default": "grid",
+            "enum": ["grid", "list"]
+        },
+        "courseSource": {
+            "type": "string",
+            "default": "all"
+        },
+        "selectedCourses": {
+            "type": "array",
+            "default": []
+        },
+        "selectedCategory": {
+            "type": "string",
+            "default": ""
+        },
+        "limit": {
+            "type": "number",
+            "default": 6
+        },
+        "columns": {
+            "type": "number",
+            "default": 3,
+            "minimum": 1,
+            "maximum": 4
+        },
+        "showFeatured": {
+            "type": "boolean",
+            "default": false
+        },
+        "showInstructor": {
+            "type": "boolean",
+            "default": true
+        },
+        "showPrice": {
+            "type": "boolean",
+            "default": true
+        },
+        "showRating": {
+            "type": "boolean",
+            "default": true
+        },
+        "cardStyle": {
+            "type": "string",
+            "default": "default",
+            "enum": ["default", "minimal", "featured"]
+        },
+        "primaryColor": {
+            "type": "string",
+            "default": "#2563eb"
+        },
+        "borderRadius": {
+            "type": "number",
+            "default": 8
+        }
+    },
+    "textdomain": "inr99-lms-connector",
+    "editorScript": "file:./index.js",
+    "editorStyle": "file:./editor.css",
+    "style": "file:./style.css",
+    "viewScript": "file:./view.js"
+}

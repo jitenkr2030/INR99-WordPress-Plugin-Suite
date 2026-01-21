@@ -1,0 +1,126 @@
+/**
+ * INR99 LMS - Login Form Block Editor Styles
+ */
+
+/* ===== Block Container ===== */
+.inr99-block-login-form {
+    padding: 16px;
+    background: #f9fafb;
+    border: 2px dashed #e5e7eb;
+    border-radius: 8px;
+}
+
+.inr99-block-login-form:hover {
+    border-color: #2563eb;
+}
+
+/* ===== Preview Container ===== */
+.inr99-login-preview {
+    padding: 20px;
+    background: white;
+    border-radius: 8px;
+}
+
+.inr99-login-preview .inr99-auth-container {
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 32px;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.inr99-login-preview .inr99-auth-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.inr99-login-preview .inr99-auth-logo {
+    margin-bottom: 16px;
+}
+
+.inr99-login-preview .inr99-auth-logo svg {
+    width: 48px;
+    height: 48px;
+}
+
+.inr99-login-preview .inr99-auth-header h2 {
+    margin: 0 0 8px 0;
+    font-size: 24px;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.inr99-login-preview .inr99-auth-header p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.inr99-login-preview .inr99-form-group {
+    margin-bottom: 20px;
+}
+
+.inr99-login-preview .inr99-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+}
+
+.inr99-login-preview .inr99-input {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #f9fafb;
+    color: #6b7280;
+}
+
+.inr99-login-preview .inr99-btn-primary {
+    width: 100%;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    border: none;
+    border-radius: 8px;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.inr99-login-preview .inr99-auth-footer {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid #e5e7eb;
+    text-align: center;
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.inr99-login-preview .inr99-auth-footer a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+/* ===== Layout Variations ===== */
+.inr99-login-preview .inr99-layout-minimal .inr99-auth-container {
+    padding: 0;
+    border: none;
+    box-shadow: none;
+}
+
+.inr99-login-preview .inr99-layout-card .inr99-auth-container {
+    border-top: 4px solid #2563eb;
+}
+
+/* ===== Inspector Controls ===== */
+.inr99-block-login-form .components-panel__body {
+    border-top: 1px solid #e5e7eb;
+}
+
+.inr99-block-login-form .components-panel__body:first-child {
+    border-top: none;
+}

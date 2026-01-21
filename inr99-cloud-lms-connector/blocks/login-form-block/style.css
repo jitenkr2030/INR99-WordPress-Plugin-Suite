@@ -1,0 +1,220 @@
+/**
+ * INR99 LMS - Login Form Block Frontend Styles
+ */
+
+.inr99-block-login-form {
+    margin-bottom: 32px;
+}
+
+.inr99-block-login-form .inr99-auth-container {
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 32px;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.inr99-block-login-form .inr99-auth-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.inr99-block-login-form .inr99-auth-logo {
+    margin-bottom: 16px;
+}
+
+.inr99-block-login-form .inr99-auth-logo svg {
+    width: 64px;
+    height: 64px;
+}
+
+.inr99-block-login-form .inr99-auth-header h2 {
+    margin: 0 0 8px 0;
+    font-size: 24px;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.inr99-block-login-form .inr99-auth-header p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.inr99-block-login-form .inr99-form-group {
+    margin-bottom: 20px;
+}
+
+.inr99-block-login-form .inr99-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+}
+
+.inr99-block-login-form .inr99-input {
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.inr99-block-login-form .inr99-input:focus {
+    outline: none;
+    border-color: var(--inr99-primary-color, #2563eb);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.inr99-block-login-form .inr99-btn-primary {
+    width: 100%;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    background: var(--inr99-primary-color, #2563eb);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.inr99-block-login-form .inr99-btn-primary:hover {
+    background: #1d4ed8;
+}
+
+.inr99-block-login-form .inr99-btn-primary:disabled {
+    background: #93c5fd;
+    cursor: not-allowed;
+}
+
+.inr99-block-login-form .inr99-auth-footer {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid #e5e7eb;
+    text-align: center;
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.inr99-block-login-form .inr99-auth-footer a {
+    color: var(--inr99-primary-color, #2563eb);
+    text-decoration: none;
+}
+
+.inr99-block-login-form .inr99-auth-footer a:hover {
+    text-decoration: underline;
+}
+
+.inr99-block-login-form .inr99-message {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.inr99-block-login-form .inr99-message-success {
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+}
+
+.inr99-block-login-form .inr99-message-error {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+.inr99-block-login-form .inr99-message-info {
+    background: #eff6ff;
+    color: #1e40af;
+    border: 1px solid #bfdbfe;
+}
+
+/* ===== Social Login ===== */
+.inr99-block-login-form .inr99-social-login {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.inr99-block-login-form .inr99-social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px;
+    background: white;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.inr99-block-login-form .inr99-social-btn:hover {
+    background: #f9fafb;
+    border-color: #9ca3af;
+}
+
+.inr99-block-login-form .inr99-social-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 24px 0;
+    color: #9ca3af;
+    font-size: 13px;
+}
+
+.inr99-block-login-form .inr99-social-divider::before,
+.inr99-block-login-form .inr99-social-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #e5e7eb;
+}
+
+/* ===== Layout Variations ===== */
+.inr99-block-login-form[data-layout="minimal"] .inr99-auth-container {
+    padding: 0;
+    border: none;
+    box-shadow: none;
+}
+
+.inr99-block-login-form[data-layout="card"] .inr99-auth-container {
+    border-top: 4px solid var(--inr99-primary-color, #2563eb);
+}
+
+.inr99-block-login-form[data-layout="modal"] .inr99-auth-container {
+    max-width: 480px;
+    padding: 40px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 640px) {
+    .inr99-block-login-form .inr99-auth-container {
+        padding: 24px;
+        margin: 0 16px;
+    }
+}
+
+/* ===== Print Styles ===== */
+@media print {
+    .inr99-block-login-form {
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+    
+    .inr99-block-login-form .inr99-btn-primary {
+        background: white !important;
+        color: black !important;
+        border: 1px solid #000;
+    }
+}

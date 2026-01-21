@@ -1,0 +1,351 @@
+/**
+ * INR99 LMS Connector - Blocks Editor Styles
+ */
+
+/* ===== Block Editor Container ===== */
+.inr99-courses-grid-block {
+    padding: 16px;
+    background: #f9fafb;
+    border: 2px dashed #e5e7eb;
+    border-radius: 8px;
+}
+
+.inr99-courses-grid-block:hover {
+    border-color: #2563eb;
+}
+
+/* ===== Preview Area ===== */
+.inr99-courses-preview {
+    min-height: 200px;
+    padding: 20px;
+    background: white;
+    border-radius: 8px;
+}
+
+/* ===== Course Selector in Inspector ===== */
+.inr99-course-selector {
+    margin-top: 12px;
+}
+
+.inr99-course-selector label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    font-size: 13px;
+}
+
+.inr99-course-list {
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    padding: 8px;
+    background: white;
+}
+
+.inr99-course-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.inr99-course-option:hover {
+    background: #f3f4f6;
+}
+
+.inr99-course-option input[type="checkbox"] {
+    margin: 0;
+}
+
+.inr99-course-option span {
+    font-size: 13px;
+    flex: 1;
+}
+
+/* ===== Block Inspector Panels ===== */
+.inr99-blocks-panel {
+    margin-bottom: 16px;
+}
+
+.inr99-blocks-panel-title {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6b7280;
+    margin-bottom: 12px;
+}
+
+/* ===== Range Control Styling ===== */
+.components-range-control__wrapper {
+    background: #e5e7eb !important;
+}
+
+.components-range-control__slider {
+    background: #2563eb !important;
+}
+
+/* ===== Color Palette Styling ===== */
+.components-color-palette__item {
+    border-radius: 50%;
+    border: 2px solid transparent;
+}
+
+.components-color-palette__item[aria-selected="true"] {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px white, 0 0 0 4px #2563eb;
+}
+
+/* ===== Button Group Styling ===== */
+.components-button-group {
+    display: flex;
+    gap: 4px;
+}
+
+.components-button-group .components-button {
+    flex: 1;
+    justify-content: center;
+}
+
+/* ===== Placeholder Styles ===== */
+.inr99-block-placeholder {
+    padding: 48px 24px;
+    text-align: center;
+    background: #f9fafb;
+    border: 2px dashed #e5e7eb;
+    border-radius: 8px;
+}
+
+.inr99-block-placeholder-icon {
+    margin-bottom: 16px;
+    color: #9ca3af;
+}
+
+.inr99-block-placeholder-icon svg {
+    width: 48px;
+    height: 48px;
+}
+
+.inr99-block-placeholder h4 {
+    margin: 0 0 8px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.inr99-block-placeholder p {
+    margin: 0;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+/* ===== Loading State ===== */
+.inr99-block-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px;
+    gap: 16px;
+}
+
+.inr99-block-spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid #e5e7eb;
+    border-top-color: #2563eb;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.inr99-block-loading-text {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+/* ===== Error State ===== */
+.inr99-block-error {
+    padding: 24px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.inr99-block-error-icon {
+    margin-bottom: 12px;
+    color: #ef4444;
+}
+
+.inr99-block-error h4 {
+    margin: 0 0 8px 0;
+    color: #991b1b;
+}
+
+.inr99-block-error p {
+    margin: 0;
+    font-size: 13px;
+    color: #dc2626;
+}
+
+/* ===== Settings Row ===== */
+.inr99-settings-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.inr99-settings-row:last-child {
+    border-bottom: none;
+}
+
+.inr99-settings-row-label {
+    font-size: 13px;
+    color: #374151;
+}
+
+.inr99-settings-row-control {
+    flex-shrink: 0;
+}
+
+/* ===== Inline SVG Icon ===== */
+.inr99-lms-icon {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    vertical-align: middle;
+}
+
+/* ===== Alignment Toolbar ===== */
+.inr99-alignment-toolbar {
+    display: flex;
+    gap: 4px;
+}
+
+/* ===== Block Wrapper Styles ===== */
+.block-editor-block-list__block[data-type="inr99-lms/courses-grid"] {
+    margin-top: 16px;
+    margin-bottom: 16px;
+}
+
+.block-editor-block-list__block[data-type="inr99-lms/login-form"] {
+    margin-top: 16px;
+    margin-bottom: 16px;
+}
+
+.block-editor-block-list__block[data-type="inr99-lms/certificate-viewer"] {
+    margin-top: 16px;
+    margin-bottom: 16px;
+}
+
+/* ===== Selection Styles ===== */
+.block-editor-block-list__block[data-type="inr99-lms/courses-grid"].is-selected .inr99-courses-grid-block {
+    border-color: #2563eb;
+    border-style: solid;
+}
+
+.block-editor-block-list__block[data-type="inr99-lms/login-form"].is-selected .inr99-auth-container {
+    border-color: #2563eb;
+    border-style: solid;
+}
+
+.block-editor-block-list__block[data-type="inr99-lms/certificate-viewer"].is-selected .inr99-certificate-preview {
+    border-color: #2563eb;
+    border-style: solid;
+}
+
+/* ===== Responsive Controls ===== */
+.inr99-responsive-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.inr99-responsive-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.inr99-responsive-control-label {
+    width: 80px;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+/* ===== Input with Unit ===== */
+.inr99-input-with-unit {
+    display: flex;
+    align-items: center;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.inr99-input-with-unit input {
+    border: none;
+    border-radius: 0;
+    width: 80px;
+}
+
+.inr99-input-with-unit select {
+    border: none;
+    border-left: 1px solid #e5e7eb;
+    border-radius: 0;
+    background: #f9fafb;
+}
+
+/* ===== Toggle Switch in Inspector ===== */
+.inr99-toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 36px;
+    height: 20px;
+}
+
+.inr99-toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.inr99-toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #d1d5db;
+    transition: 0.3s;
+    border-radius: 20px;
+}
+
+.inr99-toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 14px;
+    width: 14px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.3s;
+    border-radius: 50%;
+}
+
+.inr99-toggle-switch input:checked + .inr99-toggle-slider {
+    background-color: #2563eb;
+}
+
+.inr99-toggle-switch input:checked + .inr99-toggle-slider:before {
+    transform: translateX(16px);
+}
