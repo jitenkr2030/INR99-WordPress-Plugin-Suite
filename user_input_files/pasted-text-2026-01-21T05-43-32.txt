@@ -1,0 +1,347 @@
+INR99 Academy
+Core repository:
+https://github.com/jitenkr2030/INR99.Academy.git
+
+Important facts:
+
+- INR99 Academy is a standalone learning infrastructure platform
+- It is NOT a WordPress LMS
+- It already provides:
+  - Courses & learning paths
+  - Subscriptions (₹99/month)
+  - Live classes & recordings
+  - PPTX → Video/Audio conversion
+  - Instructor system
+  - Student dashboards
+  - White-label multi-tenant learning platforms
+
+WordPress must NOT become the main LMS.
+
+WordPress must act only as:
+- Client UI
+- Authentication bridge
+- API consumer
+- Distribution & monetization channel
+```
+
+---
+
+## 🔹 OVERALL GOAL
+
+```
+Build a full monetizable WordPress plugin ecosystem that allows any WordPress site
+(coach, teacher, institute, blogger, entrepreneur) to use INR99 Academy services as backend infrastructure.
+
+INR99 remains the CORE PLATFORM.
+WordPress becomes a MARKETPLACE & DISTRIBUTION NETWORK.
+```
+
+---
+
+## 🔹 ECOSYSTEM PLUGINS TO BUILD
+
+You must design and generate FOUR production-ready plugins + ONE licensing/update system:
+
+### PLUGIN 1 — INR99 Cloud LMS Connector (Flagship)
+
+Purpose:
+
+* Use INR99 as backend LMS from WordPress
+
+Features:
+
+* Auth bridge (login / register / SSO)
+* Course listing & detail
+* Student dashboard
+* Enroll & progress
+* Subscription plans & payments
+* Instructor tools
+* Marketplace embedding
+
+Shortcodes / Blocks:
+
+```
+[inr99_login]
+[inr99_register]
+[inr99_courses]
+[inr99_course id=]
+[inr99_dashboard]
+[inr99_plans]
+```
+
+---
+
+### PLUGIN 2 — INR99 PPTX → Video Plugin (Standalone Product)
+
+Purpose:
+
+* Let WordPress users convert PPTX to video/audio using INR99 AI service
+
+Features:
+
+* Upload PPTX from WordPress
+* Send to INR99 conversion API
+* Poll job status
+* Show preview video/audio
+* Provide embed shortcode
+* Download link
+
+Shortcodes:
+
+```
+[inr99_pptx]
+[inr99_pptx_status]
+[inr99_pptx_gallery]
+```
+
+Monetization:
+
+* Free: 3 conversions/month
+* Pro: ₹499/month unlimited
+
+---
+
+### PLUGIN 3 — INR99 Live Class Connector
+
+Purpose:
+
+* Run live classes & recordings on WordPress using INR99 live infrastructure
+
+Features:
+
+* Show live schedule
+* Join live session
+* Chat / Q&A embed
+* Show recordings
+* Instructor session creation
+
+Shortcodes:
+
+```
+[inr99_live]
+[inr99_live_join id=]
+[inr99_recordings]
+```
+
+Monetization:
+
+* Per host subscription
+* Per session usage
+
+---
+
+### PLUGIN 4 — INR99 White-Label Launcher
+
+Purpose:
+
+* Launch full branded learning platform from WordPress with one click
+
+Features:
+
+* Institute registration
+* Branding sync (logo, color, name)
+* Subdomain provisioning
+* Status tracking
+* Redirect to INR99 control panel
+
+Shortcode:
+
+```
+[inr99_white_label]
+```
+
+Monetization:
+
+* Setup fee
+* Monthly infra fee
+
+---
+
+## 🔹 PLUGIN 5 — LICENSING + UPDATE SERVER (VERY IMPORTANT)
+
+Purpose:
+
+* Control plugin monetization & updates centrally from INR99
+
+Features:
+
+* License key validation API
+* Site activation / deactivation
+* Tier enforcement (Free / Pro / Enterprise)
+* Usage tracking
+* Automatic plugin updates from INR99 server
+* Revenue attribution per site
+
+APIs:
+
+```
+POST /api/licensing/activate
+POST /api/licensing/deactivate
+GET  /api/licensing/status
+POST /api/licensing/usage
+GET  /api/licensing/update-check
+```
+
+---
+
+## 🔹 REQUIRED API ASSUMPTIONS (INR99 SIDE)
+
+```
+AUTH
+POST /api/public/login
+POST /api/public/register
+POST /api/public/token
+POST /api/public/refresh
+
+COURSES
+GET  /api/public/courses
+GET  /api/public/course/{id}
+POST /api/public/enroll
+
+DASHBOARD
+GET  /api/public/dashboard
+GET  /api/public/profile
+
+LIVE
+GET  /api/public/live/schedule
+POST /api/public/live/join
+GET  /api/public/live/recordings
+
+PAYMENTS
+GET  /api/public/plans
+POST /api/public/subscribe
+POST /api/public/cancel
+POST /api/public/webhook
+
+MEDIA
+POST /api/public/pptx/convert
+GET  /api/public/pptx/status/{job_id}
+GET  /api/public/pptx/result/{job_id}
+
+WHITE LABEL
+POST /api/public/white-label/register
+GET  /api/public/white-label/status
+
+LICENSING
+POST /api/licensing/activate
+GET  /api/licensing/status
+GET  /api/licensing/update
+```
+
+---
+
+## 🔹 CORE RULES (STRICT)
+
+```
+1. Do NOT store courses, lessons, videos, progress, payments in WordPress DB.
+2. All heavy logic stays in INR99 backend.
+3. WordPress only:
+   - Renders UI
+   - Calls APIs
+   - Manages tokens
+   - Caches responses
+4. All plugins must be independent repos.
+5. All plugins must support:
+   - Multisite
+   - Large scale usage
+   - SaaS licensing
+```
+
+---
+
+## 🔹 PLUGIN STRUCTURE TEMPLATE (FOR EACH PLUGIN)
+
+```
+plugin-name/
+ ├─ plugin-name.php
+ ├─ uninstall.php
+ ├─ admin/
+ ├─ includes/
+ │    ├─ api-client.php
+ │    ├─ auth-manager.php
+ │    ├─ token-manager.php
+ │    ├─ cache-manager.php
+ │    └─ helpers.php
+ ├─ shortcodes/
+ ├─ blocks/
+ ├─ assets/
+ └─ README.md
+```
+
+---
+
+## 🔹 SECURITY & SCALE REQUIREMENTS
+
+```
+Implement:
+
+- API key encryption
+- JWT token refresh
+- Nonce protection
+- Webhook signature verification
+- Rate limiting
+- Error logging
+- GDPR-safe user data handling
+```
+
+---
+
+## 🔹 MONETIZATION MODEL
+
+```
+Support:
+
+- Free tier
+- Pro subscription
+- Usage-based billing
+- Revenue share tracking
+- Affiliate IDs
+- White-label enterprise plans
+```
+
+---
+
+## 🔹 OUTPUT EXPECTED FROM AI
+
+```
+Generate:
+
+1. Architecture diagram (ecosystem level)
+2. Each plugin’s folder structure
+3. Main bootstrap files
+4. API client classes
+5. Auth bridge logic
+6. Shortcode implementations
+7. Webhook handlers
+8. Licensing system design
+9. Update server logic
+10. README for each plugin
+11. Monetization enforcement logic
+12. 90-day product roadmap
+```
+
+---
+
+## 🔹 DESIGN PHILOSOPHY
+
+```
+This is not a plugin project.
+
+This is:
+- Platform extension layer
+- SaaS distribution system
+- Learning infrastructure marketplace
+
+Goal:
+Make INR99 Academy the backend for thousands of WordPress education businesses in India and globally.
+```
+
+---
+
+# 🏁 FINAL COMMAND TO AI
+
+```
+Now design and generate the COMPLETE INR99 WordPress Plugin Ecosystem
+with production-ready architecture, modular code, monetization support,
+and enterprise-grade scalability.
+```

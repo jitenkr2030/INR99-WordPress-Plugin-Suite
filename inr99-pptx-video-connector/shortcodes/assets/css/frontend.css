@@ -1,0 +1,982 @@
+/**
+ * Frontend CSS Styles
+ *
+ * Styles for the INR99 PPTX to Video Converter plugin frontend interface.
+ *
+ * @package INR99\PPTXConverter\Shortcodes\Assets
+ * @since 1.0.0
+ */
+
+/* ==========================================================================
+   General Styles
+   ========================================================================== */
+
+.inr99-pptx-upload-wrapper,
+.inr99-pptx-gallery-wrapper,
+.inr99-pptx-history-wrapper {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    margin: 20px 0;
+    box-sizing: border-box;
+}
+
+.inr99-pptx-upload-wrapper * {
+    box-sizing: border-box;
+}
+
+.upload-header,
+.gallery-header,
+.history-header {
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.upload-title,
+.gallery-title,
+.history-title {
+    font-size: 24px;
+    margin: 0 0 10px 0;
+    color: #23282d;
+}
+
+.upload-description,
+.gallery-description,
+.history-description {
+    color: #666;
+    margin: 0;
+    font-size: 14px;
+}
+
+/* ==========================================================================
+   Login Required Messages
+   ========================================================================== */
+
+.inr99-pptx-login-required {
+    text-align: center;
+    padding: 40px 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #e5e5e5;
+}
+
+.inr99-pptx-login-required .dashicons {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    color: #0073aa;
+    margin-bottom: 15px;
+}
+
+.inr99-pptx-login-required h3 {
+    margin: 0 0 10px 0;
+    font-size: 20px;
+}
+
+.inr99-pptx-login-required p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.inr99-pptx-login-required #loginform {
+    max-width: 300px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.inr99-pptx-login-required #loginform p {
+    margin-bottom: 15px;
+}
+
+.inr99-pptx-login-required #loginform label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.inr99-pptx-login-required #loginform input[type="text"],
+.inr99-pptx-login-required #loginform input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.inr99-pptx-login-required #loginform .login-remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.inr99-pptx-login-required #loginform .login-submit input {
+    width: 100%;
+    padding: 12px;
+    background: #0073aa;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.inr99-pptx-login-required #loginform .login-submit input:hover {
+    background: #005177;
+}
+
+/* ==========================================================================
+   Upload Form Styles
+   ========================================================================== */
+
+.inr99-pptx-upload-form {
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.file-input-container {
+    margin-bottom: 25px;
+}
+
+.file-drop-zone {
+    border: 2px dashed #ddd;
+    border-radius: 8px;
+    padding: 40px 20px;
+    text-align: center;
+    background: #f8f9fa;
+    transition: all 0.3s ease;
+}
+
+.file-drop-zone:hover {
+    border-color: #0073aa;
+    background: #f0f7fc;
+}
+
+.file-drop-zone.drag-over {
+    border-color: #0073aa;
+    background: #e8f4fc;
+}
+
+.file-drop-zone .dashicons {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    color: #999;
+    margin-bottom: 15px;
+}
+
+.file-drop-zone .drop-text {
+    font-size: 16px;
+    color: #555;
+    margin: 0 0 10px 0;
+}
+
+.file-drop-zone .or-text {
+    color: #999;
+    margin: 0 0 10px 0;
+    font-size: 13px;
+}
+
+.file-preview {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #e5e5e5;
+}
+
+.file-preview .file-icon {
+    font-size: 32px;
+    color: #0073aa;
+}
+
+.file-preview .file-info {
+    flex: 1;
+}
+
+.file-preview .file-name {
+    display: block;
+    font-weight: 500;
+    color: #23282d;
+    margin-bottom: 3px;
+}
+
+.file-preview .file-size {
+    font-size: 12px;
+    color: #666;
+}
+
+.file-preview .remove-file {
+    background: none;
+    border: none;
+    color: #dc3232;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 50%;
+    transition: background 0.2s ease;
+}
+
+.file-preview .remove-file:hover {
+    background: #fee;
+}
+
+.quality-selection {
+    margin-bottom: 25px;
+}
+
+.quality-selection label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #23282d;
+}
+
+.quality-selection select {
+    width: 100%;
+    max-width: 300px;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    background: #fff;
+}
+
+.quality-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 12px;
+    color: #666;
+}
+
+.quality-note .dashicons {
+    color: #0073aa;
+}
+
+.usage-bar-container {
+    margin-bottom: 25px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.usage-bar-container.pro {
+    background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+}
+
+.usage-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.usage-label {
+    font-weight: 500;
+    color: #23282d;
+}
+
+.usage-count {
+    color: #666;
+    font-size: 14px;
+}
+
+.usage-bar {
+    height: 10px;
+    background: #e5e5e5;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.usage-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #0073aa 0%, #00a0d2 100%);
+    border-radius: 5px;
+    transition: width 0.5s ease;
+}
+
+.usage-warning {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    font-size: 12px;
+    color: #856404;
+}
+
+.usage-warning .dashicons {
+    color: #ffb900;
+}
+
+.usage-warning .upgrade-link {
+    color: #0073aa;
+    text-decoration: none;
+}
+
+.usage-warning .upgrade-link:hover {
+    text-decoration: underline;
+}
+
+.submit-container {
+    text-align: center;
+}
+
+.submit-container .button {
+    padding: 12px 30px;
+    font-size: 16px;
+}
+
+.submit-container .button .spinner {
+    margin-right: 8px;
+}
+
+/* ==========================================================================
+   Progress Display
+   ========================================================================== */
+
+.upload-progress {
+    margin-top: 25px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.progress-status {
+    font-weight: 500;
+    color: #23282d;
+}
+
+.progress-percent {
+    font-weight: 600;
+    color: #0073aa;
+}
+
+.progress-bar-container {
+    height: 12px;
+    background: #e5e5e5;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #0073aa 0%, #00a0d2 100%);
+    border-radius: 6px;
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+.progress-message {
+    font-size: 13px;
+    color: #666;
+    margin: 0;
+}
+
+/* ==========================================================================
+   Result Display
+   ========================================================================== */
+
+.upload-result {
+    margin-top: 25px;
+    padding: 30px;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.upload-result .result-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.upload-result .result-icon.success {
+    color: #46b450;
+}
+
+.upload-result .result-icon.error {
+    color: #dc3232;
+}
+
+.upload-result .result-title {
+    font-size: 20px;
+    margin: 0 0 10px 0;
+}
+
+.upload-result .result-message {
+    color: #666;
+    margin: 0 0 20px 0;
+}
+
+.result-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.result-actions .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ==========================================================================
+   Gallery Styles
+   ========================================================================== */
+
+.gallery-filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.filter-tab {
+    padding: 8px 16px;
+    text-decoration: none;
+    color: #555;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.filter-tab:hover {
+    background: #f0f0f0;
+    color: #0073aa;
+}
+
+.filter-tab.active {
+    background: #0073aa;
+    color: #fff;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--columns, 3), 1fr);
+    gap: 20px;
+}
+
+@media (max-width: 900px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.gallery-item {
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.item-thumbnail {
+    position: relative;
+    aspect-ratio: 16/9;
+    background: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.video-preview {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.video-preview .play-icon {
+    font-size: 48px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.quality-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.processing-preview,
+.pending-preview,
+.failed-preview {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.processing-preview {
+    background: linear-gradient(135deg, #fff3cd 0%, #ffeeba 100%);
+}
+
+.processing-preview .spinner {
+    color: #856404;
+}
+
+.processing-preview .progress-text {
+    font-weight: 600;
+    color: #856404;
+}
+
+.pending-preview {
+    background: #e2e3e5;
+}
+
+.pending-preview .dashicons {
+    font-size: 32px;
+    color: #383d41;
+}
+
+.failed-preview {
+    background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+}
+
+.failed-preview .dashicons {
+    font-size: 32px;
+    color: #721c24;
+}
+
+.item-info {
+    padding: 15px;
+}
+
+.item-title {
+    font-size: 14px;
+    margin: 0 0 8px 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #23282d;
+}
+
+.item-status {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.item-status.status-completed {
+    background: #d4edda;
+    color: #155724;
+}
+
+.item-status.status-processing {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.item-status.status-pending {
+    background: #e2e3e5;
+    color: #383d41;
+}
+
+.item-status.status-failed {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.item-date {
+    display: block;
+    font-size: 12px;
+    color: #999;
+}
+
+.item-actions {
+    padding: 15px;
+    border-top: 1px solid #f0f0f0;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.item-actions .button-small {
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+.gallery-empty {
+    text-align: center;
+    padding: 60px 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.gallery-empty .dashicons {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    color: #ddd;
+    margin-bottom: 20px;
+}
+
+.gallery-empty h4 {
+    margin: 0 0 10px 0;
+    color: #23282d;
+}
+
+.gallery-empty p {
+    color: #666;
+    margin: 0 0 20px 0;
+}
+
+.gallery-pagination {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.gallery-pagination .page-numbers {
+    display: inline-block;
+    padding: 8px 12px;
+    margin: 0 3px;
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
+    text-decoration: none;
+    color: #0073aa;
+    font-size: 14px;
+}
+
+.gallery-pagination .page-numbers.current {
+    background: #0073aa;
+    border-color: #0073aa;
+    color: #fff;
+}
+
+.gallery-pagination .page-numbers:hover:not(.current) {
+    background: #f0f0f0;
+}
+
+/* ==========================================================================
+   History Table Styles
+   ========================================================================== */
+
+.history-stats {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 25px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.history-stats .stat-item {
+    text-align: center;
+    flex: 1;
+}
+
+.history-stats .stat-value {
+    display: block;
+    font-size: 28px;
+    font-weight: 700;
+    color: #23282d;
+}
+
+.history-stats .stat-label {
+    font-size: 12px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.history-table-container {
+    overflow-x: auto;
+    margin-bottom: 25px;
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.history-table thead {
+    background: #f8f9fa;
+}
+
+.history-table th {
+    padding: 12px 15px;
+    text-align: left;
+    font-weight: 600;
+    color: #555;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.history-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 14px;
+}
+
+.history-row:hover {
+    background: #f8f9fa;
+}
+
+.history-row .job-id {
+    background: #f0f0f0;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+    color: #555;
+}
+
+.history-row .file-name {
+    display: block;
+    max-width: 250px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.history-row .error-indicator {
+    color: #dc3232;
+    margin-left: 8px;
+    cursor: help;
+}
+
+.history-row .quality-badge {
+    position: static;
+    background: #e1e1e1;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.status-badge .spinner {
+    width: 14px;
+    height: 14px;
+    border-width: 2px;
+}
+
+.history-row .col-download,
+.history-row .col-date {
+    white-space: nowrap;
+}
+
+.pending-indicator {
+    color: #ccc;
+}
+
+.date-text {
+    display: block;
+}
+
+.time-text {
+    display: block;
+    font-size: 12px;
+    color: #999;
+}
+
+.history-empty {
+    text-align: center;
+    padding: 60px 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.history-empty .dashicons {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    color: #ddd;
+    margin-bottom: 20px;
+}
+
+.history-empty h4 {
+    margin: 0 0 10px 0;
+    color: #23282d;
+}
+
+.history-empty p {
+    color: #666;
+    margin: 0;
+}
+
+.history-pagination {
+    margin-top: 25px;
+    text-align: center;
+}
+
+/* ==========================================================================
+   Responsive Styles
+   ========================================================================== */
+
+@media (max-width: 600px) {
+    .upload-header,
+    .gallery-header,
+    .history-header {
+        margin-bottom: 20px;
+    }
+
+    .upload-title,
+    .gallery-title,
+    .history-title {
+        font-size: 20px;
+    }
+
+    .inr99-pptx-upload-form {
+        padding: 20px;
+    }
+
+    .file-drop-zone {
+        padding: 30px 15px;
+    }
+
+    .history-stats {
+        flex-wrap: wrap;
+    }
+
+    .history-stats .stat-item {
+        flex: 0 0 33.33%;
+    }
+
+    .gallery-filter-tabs {
+        justify-content: center;
+    }
+}
+
+/* ==========================================================================
+   Utility Classes
+   ========================================================================== */
+
+.inr99-pptx-hidden {
+    display: none !important;
+}
+
+.inr99-pptx-text-center {
+    text-align: center;
+}
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.pulse {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   Configuration Messages
+   ========================================================================== */
+
+.inr99-pptx-api-not-configured,
+.inr99-pptx-quota-exceeded {
+    text-align: center;
+    padding: 40px 20px;
+    background: #fff3cd;
+    border-radius: 8px;
+    border: 1px solid #ffc107;
+}
+
+.inr99-pptx-api-not-configured .dashicons,
+.inr99-pptx-quota-exceeded .dashicons {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    color: #856404;
+    margin-bottom: 15px;
+}
+
+.inr99-pptx-api-not-configured h3,
+.inr99-pptx-quota-exceeded h3 {
+    margin: 0 0 10px 0;
+    color: #856404;
+}
+
+.inr99-pptx-api-not-configured p,
+.inr99-pptx-quota-exceeded p {
+    color: #856404;
+    margin: 0 0 20px 0;
+}
+
+.inr99-pptx-quota-exceeded {
+    background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+    border-color: #f1b0b7;
+}
+
+.inr99-pptx-quota-exceeded .dashicons,
+.inr99-pptx-quota-exceeded h3,
+.inr99-pptx-quota-exceeded p {
+    color: #721c24;
+}
+
+.upgrade-button {
+    background: #7c3aed !important;
+    border-color: #7c3aed !important;
+    color: #fff !important;
+}
+
+.upgrade-button:hover {
+    background: #6d28d9 !important;
+    border-color: #6d28d9 !important;
+}
