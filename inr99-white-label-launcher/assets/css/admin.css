@@ -1,0 +1,194 @@
+/**
+ * INR99 White-Label Launcher
+ *
+ * Admin Styles
+ *
+ * @package INR99\WhiteLabelLauncher
+ */
+
+/* ==========================================================================
+   Admin Wrapper
+   ========================================================================== */
+
+.inr99-wl-admin-wrap {
+    max-width: 800px;
+}
+
+.inr99-wl-admin-wrap h1 {
+    margin-bottom: 24px;
+}
+
+.inr99-wl-admin-wrap .notice {
+    margin-bottom: 20px;
+}
+
+/* ==========================================================================
+   Connection Test Section
+   ========================================================================== */
+
+.inr99-wl-connection-test {
+    margin-top: 32px;
+    padding: 24px;
+    background-color: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+}
+
+.inr99-wl-connection-test h2 {
+    margin: 0 0 12px;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.inr99-wl-connection-test p {
+    margin: 0 0 16px;
+    color: #6b7280;
+}
+
+#inr99-wl-test-result {
+    margin-left: 12px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+#inr99-wl-test-result.success {
+    color: #10b981;
+}
+
+#inr99-wl-test-result.error {
+    color: #ef4444;
+}
+
+/* ==========================================================================
+   Status Cards
+   ========================================================================== */
+
+.inr99-wl-status-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
+.inr99-wl-status-card {
+    padding: 24px;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.inr99-wl-status-card h3 {
+    margin: 0 0 12px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.inr99-wl-status-value {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.inr99-wl-status-value code {
+    font-family: monospace;
+    font-size: 14px;
+    background-color: #f3f4f6;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.inr99-wl-status-value a {
+    color: #4f46e5;
+    text-decoration: none;
+}
+
+.inr99-wl-status-value a:hover {
+    text-decoration: underline;
+}
+
+.inr99-wl-status-none {
+    color: #6b7280;
+}
+
+.inr99-wl-status-provisioning {
+    color: #f59e0b;
+}
+
+.inr99-wl-status-active {
+    color: #10b981;
+}
+
+.inr99-wl-status-failed {
+    color: #ef4444;
+}
+
+/* ==========================================================================
+   Actions Section
+   ========================================================================== */
+
+.inr99-wl-actions {
+    margin-bottom: 32px;
+}
+
+.inr99-wl-actions .button {
+    font-size: 16px;
+    padding: 12px 24px;
+}
+
+/* ==========================================================================
+   Reset Section
+   ========================================================================== */
+
+.inr99-wl-reset-section {
+    margin-top: 32px;
+    padding: 24px;
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+}
+
+.inr99-wl-reset-section h2 {
+    margin: 0 0 12px;
+    font-size: 18px;
+    font-weight: 500;
+    color: #991b1b;
+}
+
+.inr99-wl-reset-section p {
+    margin: 0 0 16px;
+    color: #b91c1c;
+}
+
+/* ==========================================================================
+   Form Styles
+   ========================================================================== */
+
+.inr99-wl-admin-wrap input[type="text"],
+.inr99-wl-admin-wrap input[type="email"],
+.inr99-wl-admin-wrap input[type="url"],
+.inr99-wl-admin-wrap input[type="password"] {
+    max-width: 400px;
+}
+
+.inr99-wl-admin-wrap select {
+    max-width: 400px;
+}
+
+.inr99-wl-admin-wrap .description {
+    margin-top: 4px;
+    color: #6b7280;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 640px) {
+    .inr99-wl-status-cards {
+        grid-template-columns: 1fr;
+    }
+}
