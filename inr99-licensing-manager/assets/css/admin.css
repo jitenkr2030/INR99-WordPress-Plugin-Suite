@@ -1,0 +1,365 @@
+/**
+ * INR99 Licensing Manager
+ *
+ * Admin Styles
+ *
+ * @package INR99\LicensingManager
+ */
+
+/* ==========================================================================
+   Admin Wrapper
+   ========================================================================== */
+
+.inr99-lm-admin-wrap {
+    max-width: 1200px;
+}
+
+.inr99-lm-admin-wrap h1 {
+    margin-bottom: 24px;
+}
+
+/* ==========================================================================
+   Layout Columns
+   ========================================================================== */
+
+.inr99-lm-columns {
+    display: flex;
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.inr99-lm-main-column {
+    flex: 1;
+    min-width: 0;
+}
+
+.inr99-lm-sidebar {
+    width: 300px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 960px) {
+    .inr99-lm-columns {
+        flex-direction: column;
+    }
+
+    .inr99-lm-sidebar {
+        width: 100%;
+    }
+}
+
+/* ==========================================================================
+   Card Styles
+   ========================================================================== */
+
+.inr99-lm-card {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.inr99-lm-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.inr99-lm-card-header h2,
+.inr99-lm-card-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.inr99-lm-card-body {
+    padding: 20px;
+}
+
+/* ==========================================================================
+   Status Badge
+   ========================================================================== */
+
+.inr99-lm-status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.inr99-lm-status-valid {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.inr99-lm-status-invalid,
+.inr99-lm-status-inactive,
+.inr99-lm-status-expired {
+    background-color: #fef2f2;
+    color: #991b1b;
+}
+
+/* ==========================================================================
+   License Info
+   ========================================================================== */
+
+.inr99-lm-license-info {
+    margin-bottom: 16px;
+}
+
+.inr99-lm-info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.inr99-lm-info-row:last-child {
+    border-bottom: none;
+}
+
+.inr99-lm-info-label {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.inr99-lm-info-value {
+    font-weight: 500;
+    color: #1f2937;
+}
+
+.inr99-lm-tier-free {
+    color: #6b7280;
+}
+
+.inr99-lm-tier-pro {
+    color: #7c3aed;
+}
+
+.inr99-lm-tier-enterprise {
+    color: #059669;
+}
+
+/* ==========================================================================
+   License Input
+   ========================================================================== */
+
+.inr99-lm-license-input-wrapper {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.inr99-lm-license-input-wrapper input[type="password"] {
+    flex: 1;
+}
+
+/* ==========================================================================
+   Connection Test
+   ========================================================================== */
+
+.inr99-lm-connection-test {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #e5e7eb;
+}
+
+#inr99-lm-test-result {
+    margin-left: 12px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+#inr99-lm-test-result.success {
+    color: #10b981;
+}
+
+#inr99-lm-test-result.error {
+    color: #ef4444;
+}
+
+/* ==========================================================================
+   Plugin List
+   ========================================================================== */
+
+.inr99-lm-plugin-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.inr99-lm-plugin-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.inr99-lm-plugin-item:last-child {
+    border-bottom: none;
+}
+
+.inr99-lm-plugin-name {
+    font-weight: 500;
+    color: #1f2937;
+}
+
+.inr99-lm-plugin-version {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+/* ==========================================================================
+   Resource List
+   ========================================================================== */
+
+.inr99-lm-resource-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.inr99-lm-resource-list li {
+    padding: 8px 0;
+}
+
+.inr99-lm-resource-list a {
+    color: #4f46e5;
+    text-decoration: none;
+}
+
+.inr99-lm-resource-list a:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   Upgrade Notice (Gatekeeper)
+   ========================================================================== */
+
+.inr99-lm-upgrade-notice,
+.inr99-lm-expired-notice {
+    display: flex;
+    gap: 16px;
+    padding: 16px;
+    background-color: #fef3c7;
+    border: 1px solid #fcd34d;
+    border-radius: 8px;
+    margin: 16px 0;
+}
+
+.inr99-lm-expired-notice {
+    background-color: #fef2f2;
+    border-color: #fecaca;
+}
+
+.inr99-lm-upgrade-notice .inr99-lm-upgrade-icon,
+.inr99-lm-expired-notice .inr99-lm-expired-icon {
+    flex-shrink: 0;
+    color: #d97706;
+}
+
+.inr99-lm-expired-notice .inr99-lm-expired-icon {
+    color: #dc2626;
+}
+
+.inr99-lm-upgrade-content,
+.inr99-lm-expired-content {
+    flex: 1;
+}
+
+.inr99-lm-upgrade-content h4,
+.inr99-lm-expired-content h4 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #92400e;
+}
+
+.inr99-lm-expired-content h4 {
+    color: #991b1b;
+}
+
+.inr99-lm-upgrade-content p,
+.inr99-lm-expired-content p {
+    margin: 0;
+    font-size: 14px;
+    color: #a16207;
+}
+
+.inr99-lm-expired-content p {
+    color: #b91c1c;
+}
+
+/* ==========================================================================
+   Dashboard Widget
+   ========================================================================== */
+
+.inr99-lm-dashboard-widget {
+    padding: 0;
+}
+
+.inr99-lm-dw-status {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.inr99-lm-dw-status-active .inr99-lm-dw-icon {
+    color: #10b981;
+}
+
+.inr99-lm-dw-status-inactive .inr99-lm-dw-icon {
+    color: #f59e0b;
+}
+
+.inr99-lm-dw-info h4 {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.inr99-lm-dw-info p {
+    margin: 0;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.inr99-lm-dw-tier {
+    font-weight: 600;
+    color: #4f46e5;
+}
+
+.inr99-lm-dw-expires {
+    margin-left: 8px;
+}
+
+.inr99-lm-dw-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #e5e7eb;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 640px) {
+    .inr99-lm-license-input-wrapper {
+        flex-direction: column;
+    }
+
+    .inr99-lm-info-row {
+        flex-direction: column;
+        gap: 4px;
+    }
+}
